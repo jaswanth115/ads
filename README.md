@@ -26,6 +26,15 @@ npm run preview
 - [Tone.js](https://tonejs.github.io/) — cinematic score + UI cues
 - Vite
 
-## Note
+## Export video
 
-This is an interactive film player, not a pre-rendered MP4. Record the browser tab (or use OBS) if you need a file for YouTube / Shorts upload.
+1. Open the app in **Chrome or Edge**
+2. Click **Record & Download**
+3. Keep the tab visible for ~2 minutes
+4. A file downloads: `playbook-everybody-wants-the-outcome.webm` (1920×1080)
+
+YouTube accepts WebM directly. Convert to MP4 in HandBrake/ffmpeg only if a platform requires it.
+
+```bash
+ffmpeg -i playbook-everybody-wants-the-outcome.webm -c:v libx264 -pix_fmt yuv420p -c:a aac playbook-ad.mp4
+```

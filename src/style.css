@@ -501,6 +501,19 @@ a.gate-btn {
   font-size: 14px;
 }
 
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.end-actions {
+  margin-top: 8px;
+  flex-direction: column;
+  align-items: center;
+}
+
 .gate-btn {
   appearance: none;
   border: none;
@@ -514,6 +527,61 @@ a.gate-btn {
   text-decoration: none;
   display: inline-block;
   transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.gate-btn-record {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.gate-status {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.rec-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.rec-banner[hidden] {
+  display: none;
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.5);
+  animation: recPulse 1.2s ease-out infinite;
+}
+
+@keyframes recPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(248, 113, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0);
+  }
 }
 
 .gate-btn:hover {

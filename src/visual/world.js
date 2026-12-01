@@ -21,11 +21,14 @@ export function createWorld(container) {
     antialias: true,
     alpha: false,
     powerPreference: 'high-performance',
+    preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(TOKENS.bg, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
+
+  let exportSize = null;
 
   // Soft ambient + cool key
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
@@ -204,10 +207,19 @@ export function createWorld(container) {
   }
 
   function resize() {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
+    if (exportSize) {
+      const { width, height } = exportSize;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, height, false);
+      return;
+    }
+    const w = container.clientWidth || 1;
+    const h = container.clientHeight || 1;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
   }
 
@@ -265,6 +277,17 @@ export function createWorld(container) {
     state,
     update,
     resize,
+    getCanvas() {
+      return renderer.domElement;
+    },
+    setExportSize(width, height) {
+      exportSize = { width, height };
+      resize();
+    },
+    clearExportSize() {
+      exportSize = null;
+      resize();
+    },
     dispose() {
       window.removeEventListener('resize', resize);
       renderer.dispose();

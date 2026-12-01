@@ -55,9 +55,19 @@ export function createOverlay(root) {
         <div class="gate-logo">${LOGO_SVG}</div>
         <h1>Everybody Wants The Outcome</h1>
         <p class="gate-sub">A Playbook film · ~2 minutes · sound on</p>
-        <button type="button" class="gate-btn" id="play-btn">Play</button>
-        <p class="gate-note">Captions carry the narration. Score by Tone.js.</p>
+        <div class="gate-actions">
+          <button type="button" class="gate-btn" id="play-btn">Play</button>
+          <button type="button" class="gate-btn gate-btn-record" id="record-btn">Record &amp; Download</button>
+        </div>
+        <p class="gate-note">Record exports a 1920×1080 WebM (YouTube-ready). Keep the tab visible while recording.</p>
+        <p class="gate-status" id="gate-status" hidden></p>
       </div>
+    </div>
+
+    <div class="rec-banner" id="rec-banner" hidden>
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="rec-label">Recording</span>
+      <span id="rec-time">0:00 / 2:00</span>
     </div>
 
     <div class="endcard" id="endcard" hidden>
@@ -66,7 +76,11 @@ export function createOverlay(root) {
         <p class="brand-name">Playbook</p>
         <p class="end-line">What we trade is what you see.</p>
         <a class="gate-btn" href="https://play-book.org/" target="_blank" rel="noopener">Follow the portfolio</a>
-        <button type="button" class="replay-btn" id="replay-btn">Replay</button>
+        <div class="gate-actions end-actions">
+          <button type="button" class="gate-btn gate-btn-record" id="end-record-btn">Record &amp; Download</button>
+          <button type="button" class="replay-btn" id="replay-btn">Replay</button>
+        </div>
+        <p class="gate-status" id="end-status" hidden></p>
       </div>
     </div>
   `;
@@ -90,7 +104,14 @@ export function createOverlay(root) {
     progress: root.querySelector('#progress-bar'),
     gate: root.querySelector('#gate'),
     playBtn: root.querySelector('#play-btn'),
+    recordBtn: root.querySelector('#record-btn'),
+    gateStatus: root.querySelector('#gate-status'),
+    recBanner: root.querySelector('#rec-banner'),
+    recLabel: root.querySelector('#rec-label'),
+    recTime: root.querySelector('#rec-time'),
     endcard: root.querySelector('#endcard'),
+    endRecordBtn: root.querySelector('#end-record-btn'),
+    endStatus: root.querySelector('#end-status'),
     replayBtn: root.querySelector('#replay-btn'),
   };
 

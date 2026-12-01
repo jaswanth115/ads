@@ -5,6 +5,7 @@ import * as Tone from 'tone';
  */
 export function createScore() {
   const master = new Tone.Gain(0).toDestination();
+  let mediaDest = null;
   const limiter = new Tone.Limiter(-1.2).connect(master);
   const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.28, preDelay: 0.02 }).connect(limiter);
   const delay = new Tone.FeedbackDelay({ delayTime: 0.42, feedback: 0.18, wet: 0.12 }).connect(reverb);
@@ -186,5 +187,13 @@ export function createScore() {
     master.gain.rampTo(0, 0.25);
   }
 
-  return { start, stop, get scheduled() { return scheduled; } };
+  function getAudioStream() {
+    if (!mediaDest) {
+      mediaDest = Tone.getContext().createMediaStreamDestination();
+      master.connect(mediaDest);
+    }
+    return mediaDest.stream;
+  }
+
+  return { start, stop, getAudioStream, get scheduled() { return scheduled; } };
 }
